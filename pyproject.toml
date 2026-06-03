@@ -1,0 +1,32 @@
+[project]
+name = "rs-parser"
+version = "0.0.1"
+description = "Parse tariffs RC"
+authors = [
+    {name = "Aleksej",email = "Alexrespmor@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "requests (>=2.34.2,<3.0.0)",
+    "beautifulsoup4 (>=4.14.3,<5.0.0)",
+    "pandas (>=3.0.3,<4.0.0)",
+    "openpyxl (>=3.1.5,<4.0.0)",
+    "lxml (>=6.1.1,<7.0.0)",
+    "pydantic (>=2.13.4,<3.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)"
+]
+
+[tool.poetry]
+packages = [
+    { include = "src" },
+    { include = "cmds" }
+]
+
+
+[project.scripts]
+parse-rc = "cmds.parser.main:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
