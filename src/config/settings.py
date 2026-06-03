@@ -15,7 +15,8 @@ class Settings(BaseModel):
 
     @classmethod
     def load(cls, config_path: str = "../../config/local.yaml") -> "Settings":
-        path = Path(config_path)
+        root_dir = Path(__file__).resolve().parent
+        path = root_dir / config_path
 
         if not path.exists():
             raise FileNotFoundError(f"Конфигурационный файл не найден: {path}")
